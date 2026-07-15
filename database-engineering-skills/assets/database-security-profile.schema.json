@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Database Security Profile",
+  "type": "object",
+  "required": [
+    "database",
+    "identities",
+    "network",
+    "encryption",
+    "authorization",
+    "auditing",
+    "secrets",
+    "backups",
+    "incident_response"
+  ],
+  "properties": {
+    "database": {
+      "type": "string"
+    },
+    "identities": {
+      "type": "array",
+      "minItems": 2
+    },
+    "network": {
+      "type": "object"
+    },
+    "encryption": {
+      "type": "object"
+    },
+    "authorization": {
+      "type": "object"
+    },
+    "auditing": {
+      "type": "object"
+    },
+    "secrets": {
+      "type": "object"
+    },
+    "backups": {
+      "type": "object"
+    },
+    "incident_response": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

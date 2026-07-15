@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Database Migration Plan",
+  "type": "object",
+  "required": [
+    "name",
+    "classification",
+    "preconditions",
+    "phases",
+    "validation",
+    "rollback_or_rollforward",
+    "monitoring",
+    "approvals"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "classification": {
+      "enum": [
+        "additive",
+        "conditionally-compatible",
+        "breaking",
+        "destructive"
+      ]
+    },
+    "preconditions": {
+      "type": "array",
+      "minItems": 1
+    },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "actions",
+          "lock_risk",
+          "stop_conditions"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "actions": {
+            "type": "array",
+            "minItems": 1
+          },
+          "lock_risk": {
+            "enum": [
+              "none",
+              "low",
+              "medium",
+              "high",
+              "unknown"
+            ]
+          },
+          "stop_conditions": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "validation": {
+      "type": "array",
+      "minItems": 1
+    },
+    "rollback_or_rollforward": {
+      "type": "array",
+      "minItems": 1
+    },
+    "monitoring": {
+      "type": "array",
+      "minItems": 1
+    },
+    "approvals": {
+      "type": "array",
+      "minItems": 1
+    }
+  },
+  "additionalProperties": true
+}

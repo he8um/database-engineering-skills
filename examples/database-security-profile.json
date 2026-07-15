@@ -1,0 +1,46 @@
+{
+  "database": "PostgreSQL 18",
+  "identities": [
+    {
+      "name": "app",
+      "purpose": "runtime"
+    },
+    {
+      "name": "migration",
+      "purpose": "DDL"
+    },
+    {
+      "name": "backup",
+      "purpose": "backup"
+    }
+  ],
+  "network": {
+    "private": true,
+    "tls": true
+  },
+  "encryption": {
+    "at_rest": true,
+    "in_transit": true
+  },
+  "authorization": {
+    "default_deny": true,
+    "row_level_security": true
+  },
+  "auditing": {
+    "ddl": true,
+    "privileged_access": true
+  },
+  "secrets": {
+    "manager": "external secret manager",
+    "rotation": "quarterly or incident-driven"
+  },
+  "backups": {
+    "encrypted": true,
+    "immutable": true,
+    "restore_test": "monthly"
+  },
+  "incident_response": {
+    "revoke": "documented",
+    "forensics": "audit logs protected"
+  }
+}

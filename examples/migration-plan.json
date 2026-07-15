@@ -1,0 +1,49 @@
+{
+  "name": "add order reference",
+  "classification": "additive",
+  "preconditions": [
+    "backup checkpoint verified",
+    "application accepts absent field"
+  ],
+  "phases": [
+    {
+      "name": "expand",
+      "actions": [
+        "add nullable reference column",
+        "create concurrent/online index where supported"
+      ],
+      "lock_risk": "low",
+      "stop_conditions": [
+        "lock wait exceeds 5 seconds",
+        "error rate increases"
+      ]
+    },
+    {
+      "name": "backfill",
+      "actions": [
+        "batch backfill with resume cursor"
+      ],
+      "lock_risk": "low",
+      "stop_conditions": [
+        "replication lag exceeds threshold"
+      ]
+    }
+  ],
+  "validation": [
+    "null rate matches expected",
+    "index usable",
+    "row count unchanged"
+  ],
+  "rollback_or_rollforward": [
+    "pause backfill and leave additive column",
+    "remove only before application adoption"
+  ],
+  "monitoring": [
+    "locks",
+    "replication lag",
+    "write latency"
+  ],
+  "approvals": [
+    "database owner"
+  ]
+}

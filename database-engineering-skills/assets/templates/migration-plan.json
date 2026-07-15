@@ -1,0 +1,32 @@
+{
+  "name": "example migration",
+  "classification": "additive",
+  "preconditions": [
+    "backup checkpoint verified"
+  ],
+  "phases": [
+    {
+      "name": "expand",
+      "actions": [
+        "add nullable column"
+      ],
+      "lock_risk": "low",
+      "stop_conditions": [
+        "lock wait exceeds threshold"
+      ]
+    }
+  ],
+  "validation": [
+    "row counts unchanged"
+  ],
+  "rollback_or_rollforward": [
+    "drop unused additive column before adoption"
+  ],
+  "monitoring": [
+    "lock waits",
+    "error rate"
+  ],
+  "approvals": [
+    "database owner"
+  ]
+}

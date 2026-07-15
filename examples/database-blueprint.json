@@ -1,0 +1,103 @@
+{
+  "metadata": {
+    "name": "orders database",
+    "version": "0.1"
+  },
+  "workload": {
+    "type": "oltp",
+    "access_patterns": [
+      "create order",
+      "read order by tenant and id",
+      "list recent tenant orders"
+    ],
+    "consistency": "serializable business invariants with read-committed default transactions"
+  },
+  "technology_decision": {
+    "category": "relational",
+    "products_considered": [
+      "PostgreSQL",
+      "MySQL"
+    ],
+    "selected": "PostgreSQL",
+    "rationale": [
+      "strong constraints",
+      "row-level security option",
+      "PITR and replication ecosystem"
+    ]
+  },
+  "data_model": {
+    "entities": [
+      {
+        "name": "tenant"
+      },
+      {
+        "name": "order"
+      },
+      {
+        "name": "order_item"
+      }
+    ],
+    "invariants": [
+      "every order belongs to exactly one tenant",
+      "order totals equal item totals"
+    ]
+  },
+  "security": {
+    "identity_model": "separate application, migration, backup, monitoring and human roles",
+    "least_privilege": true,
+    "encryption": {
+      "in_transit": true,
+      "at_rest": true
+    },
+    "audit": {
+      "privileged_changes": true
+    },
+    "tenant_isolation": "tenant key plus RLS and application tests"
+  },
+  "reliability": {
+    "availability_target": "99.95%",
+    "rpo": "5 minutes",
+    "rto": "30 minutes",
+    "backup": {
+      "pitr": true,
+      "immutable_copy": true
+    },
+    "restore_testing": {
+      "cadence": "monthly"
+    }
+  },
+  "operations": {
+    "owners": [
+      "database platform team",
+      "service owner"
+    ],
+    "monitoring": [
+      "latency",
+      "errors",
+      "locks",
+      "replication lag",
+      "backup status"
+    ],
+    "capacity": {
+      "headroom_percent": 30
+    }
+  },
+  "implementation": {
+    "phases": [
+      "schema",
+      "security",
+      "load test",
+      "restore test",
+      "production rollout"
+    ],
+    "validation": [
+      "constraint tests",
+      "tenant isolation tests",
+      "restore drill"
+    ],
+    "rollback": [
+      "restore previous application version",
+      "roll forward additive schema"
+    ]
+  }
+}
